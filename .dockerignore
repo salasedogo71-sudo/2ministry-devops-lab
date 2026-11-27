@@ -1,0 +1,13 @@
+.git
+.github
+__pycache__
+*.pyc
+.venv
+logs
+docker build -t ministry-portal:1.0 .
+docker images ministry-portal
+docker run -d --name ministry-portal-lab \
+-p 127.0.0.1:8080:8000 ministry-portal:1.0
+docker ps
+docker logs ministry-portal-lab
+bash scripts/health-check.sh
